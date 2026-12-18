@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Tracing Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/cytoscape@3.26.0/dist/cytoscape.min.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen px-4">
+  <div class="container mx-auto py-8 max-w-6xl">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold">Contact Tracing Dashboard</h1>
+      <button id="logout-btn" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">Logout</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Profile & Status -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold mb-4">My Profile</h2>
+        <div id="profile-info" class="mb-4 text-gray-700 space-y-1"></div>
+        <div class="flex flex-wrap items-center gap-4 mb-4">
+          <div>
+            <span class="font-semibold">Infection Status:</span>
+            <span id="infection-status" class="ml-2 px-2 py-1 rounded text-sm font-medium"></span>
+          </div>
+          <div>
+            <span class="font-semibold">Risk Level:</span>
+            <span id="risk-level" class="ml-2 px-2 py-1 rounded text-sm font-medium"></span>
+          </div>
+        </div>
+
+        <!-- Toggle Switch for Infection Status -->
+        <div class="flex items-center mb-4">
+          <div id="infection-toggle-container" class="flex-1 bg-green-500 rounded-lg px-4 py-3 transition-colors duration-300">
+            <span class="text-black font-medium">Mark myself as infected</span>
+          </div>
+          <button id="infection-toggle-btn" class="ml-3 bg-gray-300 w-12 h-6 rounded-full relative transition-colors duration-300" aria-label="Toggle infection status">
+            <div id="toggle-slider" class="absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform duration-300"></div>
+          </button>
+        </div>
+        <button id="refresh-btn" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Refresh</button>
+      </div>
+
+      <!-- Add / Remove Contacts -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold mb-4">Contacts &amp; Alerts</h2>
+        <form id="add-contact-form" class="flex mb-4 space-x-2">
+          <input type="text" id="contact-ids" class="flex-1 px-3 py-2 border rounded" placeholder="Contact User IDs (comma separated)" required>
+          <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add</button>
+        </form>
+        <form id="remove-contact-form" class="flex mb-4 space-x-2">
+          <input type="text" id="remove-contact-ids" class="flex-1 px-3 py-2 border rounded" placeholder="Contact User IDs to remove (comma separated)" required>
+          <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Remove</button>
+        </form>
+        <p class="text-xs text-gray-500">
+          Adding or removing a contact updates bidirectional links in MySQL and automatically recalculates exposure status via the C++ graph engine.
+        </p>
+      </div>
+    </div>
+
+    <!-- Messages Section -->
+    <div class="bg-white rounded-lg shadow p-6 mt-8">
+      <h2 class="text-xl font-semibold mb-4">Messages</h2>
+      <div id="messages-container" class="border rounded-lg p-4 min-h-32 bg-gray-50">
+        <div id="messages-content" class="text-gray-600">No message received</div>
+      </div>
+    </div>
+
+    <!-- Graph Visualization -->
+    <div class="bg-white rounded-lg shadow p-6 mt-8">
+      <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+        <h2 class="text-xl font-semibold">Exposure Graph (up to 2 levels)</h2>
+        <div class="flex items-center space-x-4 text-xs text-gray-700">
+          <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-green-400 inline-block mr-1"></span>Healthy</span>
+          <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-yellow-400 inline-block mr-1"></span>Exposed</span>
+          <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-red-400 inline-block mr-1"></span>Infected</span>
+        </div>
+      </div>
+      <div id="cy" class="w-full h-96 border rounded"></div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification" class="fixed bottom-4 right-4 bg-green-600 text-white px-4 py-2 rounded shadow-lg hidden"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/graph.js"></script>
+</body>
+</html>

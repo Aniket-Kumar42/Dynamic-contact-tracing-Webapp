@@ -1,0 +1,21 @@
+{
+  "users": {
+    "p1": {"name": "Aniket", "age": 23, "location": "Patna", "status": "healthy", "contacts": ["p4", "p5", "p9", "p10"]},
+    "p2": {"name": "Amit", "age": 20, "location": "Lucknow", "status": "healthy", "contacts": ["p4", "p6", "p9", "p10"]},
+    "p3": {"name": "Tanul", "age": 21, "location": "Jhansi", "status": "healthy", "contacts": ["p4", "p5", "p6", "p7"]},
+    "p4": {"name": "Atif", "age": 20, "location": "Siwan", "status": "healthy", "contacts": ["P1", "P2", "p3"]},
+    "p5": {"name": "Parth", "age": 21, "location": "MP", "status": "healthy", "contacts": ["P1", "p3", "p8"]},
+    "p6": {"name": "Palak", "age": 20, "location": "Punjab", "status": "healthy", "contacts": ["P2", "p3"]},
+    "p7": {"name": "Shikhar", "age": 20, "location": "UP", "status": "healthy", "contacts": ["p3"]},
+    "p8": {"name": "Vedika", "age": 21, "location": "Punjab", "status": "healthy", "contacts": ["p5"]},
+    "p9": {"name": "Arya", "age": 21, "location": "Varanasi", "status": "healthy", "contacts": ["P1", "P2"]},
+    "p10": {"name": "Rohit", "age": 21, "location": "Patna", "status": "healthy", "contacts": ["P1", "P2"]}
+  },
+  "messages": [
+    {
+      "recipient_id": "u2",
+      "sender_id": "u1",
+      "message": "ALERT: Alice (u1) has been marked as INFECTED. You have been in direct contact with this person. Please monitor your health and consider getting tested."
+    }
+  ]
+}
